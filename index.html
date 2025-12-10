@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew Bliss - Coffee Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+<style>
+    /* General Reset */
+    * {box-sizing: border-box; margin:0; padding:0;}
+    body {font-family: 'Open Sans', sans-serif; background-color:#FDF6F0; color:#2B2B2B; transition: background 0.3s, color 0.3s;}
+    a {text-decoration:none; color:inherit;}
+    img {max-width:100%; display:block;}
+    button {cursor:pointer; font-family: 'Montserrat', sans-serif; transition:0.3s;}
+
+    /* Dark mode */
+    body.dark {background-color:#2B2B2B; color:#FDF6F0;}
+    body.dark header, body.dark footer {background-color:#1A1A1A;}
+    body.dark button {background-color:#FFB84D; color:#2B2B2B;}
+
+    /* Header / Navbar */
+    header {background-color:#6F4E37; color:#fff; padding:15px 20px; position:sticky; top:0; z-index:1000; display:flex; justify-content:space-between; align-items:center;}
+    nav a {margin-left:20px; font-weight:600; transition: color 0.3s;}
+    nav a:hover {color:#FFB84D;}
+
+    /* Hero Section */
+    #hero {background:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; height:90vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; color:#fff;}
+    #hero::after {content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5);}
+    #hero-content {position:relative; z-index:1; animation:fadeIn 1.5s;}
+    #hero h1 {font-family:'Montserrat', sans-serif; font-size:3rem; margin-bottom:10px;}
+    #hero p {font-size:1.2rem; margin-bottom:20px;}
+    #hero button {background-color:#FFB84D; border:none; padding:12px 25px; color:#2B2B2B; border-radius:5px;}
+    #hero button:hover {background-color:#D98C2B; color:#fff;}
+
+    @keyframes fadeIn {from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+
+    /* Sections */
+    section {padding:60px 20px; max-width:1200px; margin:auto;}
+    h2 {text-align:center; font-family:'Montserrat', sans-serif; margin-bottom:40px; font-size:2rem;}
+
+    /* About */
+    #about p {text-align:center; max-width:800px; margin:auto; line-height:1.6;}
+
+    /* Carousel */
+    #carousel {position:relative; overflow:hidden; max-width:900px; margin:auto; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+    .slides {display:flex; transition: transform 0.5s ease-in-out;}
+    .slides img {width:100%; flex-shrink:0;}
+    .carousel-btn {position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; padding:10px; font-size:1.5rem; cursor:pointer; border-radius:50%;}
+    .prev {left:10px;}
+    .next {right:10px;}
+
+    /* Products */
+    .cards {display:flex; flex-wrap:wrap; gap:20px; justify-content:center;}
+    .card {background-color:#D9C7B2; border-radius:10px; overflow:hidden; width:250px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:transform 0.3s;}
+    .card:hover {transform:translateY(-5px);}
+    .card-content {padding:15px; text-align:center;}
+    .card-content h3 {margin-bottom:10px; font-family:'Montserrat', sans-serif;}
+    .card-content p {color:#2B2B2B;}
+
+    /* Contact */
+    #contact form {max-width:600px; margin:auto; display:flex; flex-direction:column; gap:15px;}
+    #contact input, #contact textarea {padding:10px; border-radius:5px; border:1px solid #ccc; font-size:1rem; width:100%;}
+    #contact button {background-color:#6F4E37; color:#fff; padding:12px; border:none; border-radius:5px;}
+    #contact button:hover {background-color:#FFB84D; color:#2B2B2B;}
+
+    /* Footer */
+    footer {background-color:#6F4E37; color:#fff; text-align:center; padding:20px;}
+
+    /* Scroll to Top */
+    #topBtn {position:fixed; bottom:20px; right:20px; background:#FFB84D; border:none; padding:10px 15px; border-radius:50%; font-size:1.5rem; cursor:pointer; display:none; z-index:100;}
+
+    /* Dark/Light Toggle */
+    #modeToggle {background:#FFB84D; color:#2B2B2B; padding:8px 12px; border-radius:5px; border:none; cursor:pointer; margin-left:20px;}
+
+    /* Responsive */
+    @media (max-width:768px){.cards{flex-direction:column; align-items:center;} nav{flex-direction:column;} nav a{margin:10px 0;}}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="#">Brew Bliss</a></div>
+    <div class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#carousel">Featured</a>
+        <a href="#products">Menu</a>
+        <a href="#contact">Contact</a>
+        <button id="modeToggle">🌙</button>
+    </div>
+</header>
+
+<!-- Hero -->
+<section id="hero">
+    <div id="hero-content">
+        <h1>Welcome to Brew Bliss</h1>
+        <p>Your perfect cup of coffee awaits</p>
+        <button onclick="scrollToSection('#products')">Order Now</button>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>Brew Bliss is your cozy neighborhood coffee shop, providing premium coffee, pastries, and a welcoming environment. Our mission is to create the perfect coffee experience for young adults, students, and professionals seeking comfort and productivity.</p>
+</section>
+
+<!-- Carousel -->
+<section id="carousel">
+    <h2>Featured Drinks</h2>
+    <div class="slides">
+        <img src="https://images.unsplash.com/photo-1586985282711-29c42c9de2ef?auto=format&fit=crop&w=800&q=80" alt="Espresso">
+        <img src="https://images.unsplash.com/photo-1564866657315-9d5043e5e0e7?auto=format&fit=crop&w=800&q=80" alt="Cappuccino">
+        <img src="https://images.unsplash.com/photo-1582719478183-3c6a4c253196?auto=format&fit=crop&w=800&q=80" alt="Latte">
+    </div>
+    <button class="carousel-btn prev" onclick="prevSlide()">❮</button>
+    <button class="carousel-btn next" onclick="nextSlide()">❯</button>
+</section>
+
+<!-- Products -->
+<section id="products">
+    <h2>Our Menu</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1586985282711-29c42c9de2ef?auto=format&fit=crop&w=800&q=80" alt="Espresso">
+            <div class="card-content">
+                <h3>Espresso</h3>
+                <p>$3.50</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1564866657315-9d5043e5e0e7?auto=format&fit=crop&w=800&q=80" alt="Cappuccino">
+            <div class="card-content">
+                <h3>Cappuccino</h3>
+                <p>$4.50</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1582719478183-3c6a4c253196?auto=format&fit=crop&w=800&q=80" alt="Latte">
+            <div class="card-content">
+                <h3>Latte</h3>
+                <p>$4.00</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" id="email" placeholder="Your Email" required>
+        <textarea id="message" placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    <p>&copy; 2025 Brew Bliss. All Rights Reserved.</p>
+</footer>
+
+<button id="topBtn" onclick="scrollToTop()">↑</button>
+
+<script>
+    // Smooth scroll
+    function scrollToSection(section){document.querySelector(section).scrollIntoView({behavior:'smooth'});}
+
+    // Scroll to top button
+    window.onscroll = function() {
+        if(document.body.scrollTop > 200 || document.documentElement.scrollTop > 200){
+            document.getElementById('topBtn').style.display='block';
+        } else {document.getElementById('topBtn').style.display='none';}
+    }
+    function scrollToTop(){window.scrollTo({top:0, behavior:'smooth'});}
+
+    // Dark/Light Mode
+    const toggle = document.getElementById('modeToggle');
+    toggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        toggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // Form validation
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+        const name=document.getElementById('name').value.trim();
+        const email=document.getElementById('email').value.trim();
+        const message=document.getElementById('message').value.trim();
+        if(!name||!email||!message){alert("Please fill all fields"); e.preventDefault();}
+        else{alert("Thank you! We'll contact you soon.");}
+    });
+
+    // Carousel
+    const slides=document.querySelector('.slides');
+    const totalSlides=slides.children.length;
+    let index=0;
+    function showSlide(i){slides.style.transform=`translateX(-${i*100}%)`;}
+    function nextSlide(){index=(index+1)%totalSlides; showSlide(index);}
+    function prevSlide(){index=(index-1+totalSlides)%totalSlides; showSlide(index);}
+    setInterval(nextSlide,5000);
+</script>
+</body>
+</html>
